@@ -98,7 +98,8 @@ nav.scrolled{background:rgba(8,8,12,.85);top:10px}
 .shard-lines{position:absolute;inset:0;width:100%;height:100%}
 .hero-content{position:relative;z-index:3;padding:0 6%;max-width:760px}
 .eyebrow{color:#e6ecff;font-size:clamp(14px,1.5vw,17px);letter-spacing:0;font-weight:500;line-height:1.55;max-width:540px;margin-bottom:22px;text-shadow:0 1px 10px rgba(0,0,0,.75);border-left:2px solid var(--red);padding-left:14px}
-.hero h1{font-size:clamp(54px,10vw,128px);font-weight:800;line-height:.92;letter-spacing:-.01em}
+.eyebrow:empty{display:none}
+.hero h1{font-size:clamp(48px,8.5vw,116px);font-weight:800;line-height:.92;letter-spacing:-.01em}
 .hero h1 .ch{display:inline-block;opacity:0;transform:translateY(40px) rotate(6deg);filter:blur(8px)}
 .hero h1.go .ch{animation:chIn .8s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes chIn{to{opacity:1;transform:none;filter:none}}
@@ -536,7 +537,7 @@ const CONFIG = {
   name: "DIWAKAR ROY",                       // big hero name + footer
   brand: "DIWAKAR ROY",                // logo / brand name (first word + rest)
   firstName: "Diwakar",
-  eyebrow: "From cinematic brand films to engaging reels, I combine creative storytelling, precise editing, motion graphics, and sound design to create impactful visuals that captivate audiences.",
+  eyebrow: "",
   roleA: "CINEMATOGRAPHER", roleB: "VIDEO EDITOR",
   aboutHTML: `I'm a <strong>cinematographer and video editor</strong> who turns raw footage into <em>scroll-stopping stories</em>. From shooting brand films to cutting punchy reels and talking-head videos, I obsess over framing, pacing, beat-synced cuts and sound design, so every frame keeps your audience watching.`,
   toolkit: ["Adobe Premiere Pro","After Effects","DaVinci Resolve","Reels & Shorts","Sound Design & SFX","Cinematography","Color Grading","4K/60 Delivery"],
@@ -655,7 +656,7 @@ if (CONFIG.PHOTO_URL){ const p=$("#heroPhoto"), mq=matchMedia("(max-width:760px)
   p.classList.add("has-img"); setP(); mq.addEventListener&&mq.addEventListener("change",setP); }
 
 // hero name split into letters
-const hn=$("#heroName"); hn.innerHTML=[...hn.textContent].map((c,i)=>c===" "?"<br>":`<span class="ch" style="animation-delay:${.05*i}s">${c}</span>`).join("");
+const hn=$("#heroName"); {let i=0; hn.innerHTML=hn.textContent.split(" ").map(w=>{const s=`<span class="w" style="white-space:nowrap;display:inline-block">${[...w].map(c=>`<span class="ch" style="animation-delay:${.05*(i++)}s">${c}</span>`).join("")}</span>`; i++; return s;}).join("<br>");}
 
 // marquee
 $("#mq").innerHTML = [...CONFIG.marquee,...CONFIG.marquee].map((t,i)=>`<span class="${i%2?'':'f'}">${t}</span><em>✦</em>`).join("");
