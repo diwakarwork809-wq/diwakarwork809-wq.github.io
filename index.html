@@ -641,7 +641,7 @@ $("#aboutTitle").innerHTML=`ABOUT ${CONFIG.firstName.toUpperCase()}<span class="
 $("#aboutText").innerHTML=CONFIG.aboutHTML;
 $("#chips").innerHTML=CONFIG.toolkit.map(t=>`<span class="chip">${t}</span>`).join("");
 $("#mono").textContent=CONFIG.firstName[0].toUpperCase();
-$("#whoName").textContent=CONFIG.firstName.toUpperCase();
+$("#whoName").textContent=CONFIG.name;
 $("#whoRole").textContent=CONFIG.roleA+" · "+CONFIG.roleB;
 $("#bigFoot").textContent=CONFIG.brand;
 $("#footBrand").textContent=bA[0]+bA.slice(1).toLowerCase()+" "+bRest.map(w=>w[0]+w.slice(1).toLowerCase()).join(" ");
